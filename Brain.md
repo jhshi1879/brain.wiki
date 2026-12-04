@@ -58,3 +58,11 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 
 - With a single integer-array index, its position in the brackets determines the axis it indexes: `a[idx]` indexes axis 0, while `a[:, idx]` indexes axis 1. The index array's shape replaces that axis in the result, and unindexed axes remain in order.
 - For example, if `a` has shape `(K, C)` and `idx` has shape `(H, W)`, then `a[idx]` has shape `(H, W, C)`.
+
+### Masked division and copying
+
+- `np.divide(a, b, where=mask, out=result)` writes division results where the broadcast mask is true. Where it is false, existing values in `result` remain unchanged; there is no separate `else` argument.
+- Initialize the output with the desired fallback values before masked division. `np.empty` leaves entries uninitialized, so it cannot by itself preserve previous values at masked positions.
+- The output must match the broadcast result shape and support the division's dtype. Integer output arrays generally cannot hold true-division results under NumPy's default casting rules.
+- Numeric NumPy arrays use `.copy()`, not `.deepcopy()`. A normal array copy provides independent numeric storage; recursive deep copying is unnecessary.
+- Copying an array of shape `(K, C)` costs O(KC) time and O(KC) storage. `np.empty` avoids initializing elements, but allocation is not guaranteed to be constant-time. Compare copying with the dominant operation: processing an `(H, W, C, K)` array touches O(HWCK) elements.
