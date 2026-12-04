@@ -69,6 +69,7 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 #### Facts
 
 - Broadcasting compares dimensions from right to left: dimensions are compatible if they are equal or one is `1`. A size-1 dimension expands to match the other.
+- Arithmetic on fixed-width integer arrays, such as `uint8` or `int32`, can overflow or wrap when results exceed the dtype's range. Convert operands to a sufficiently wide signed or floating-point dtype before arithmetic when needed; converting afterward cannot recover an already-overflowed result.
 - With a single integer-array index, its position in the brackets determines the axis it indexes: `a[idx]` indexes axis 0, while `a[:, idx]` indexes axis 1. The index array's shape replaces that axis in the result, and unindexed axes remain in order.
 - For example, if `a` has shape `(K, C)` and `idx` has shape `(H, W)`, then `a[idx]` has shape `(H, W, C)`.
 
