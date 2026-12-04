@@ -1,5 +1,15 @@
 # Brain
 
+## Contents
+
+- [K-means quick review](#k-means-quick-review)
+- [Objective](#objective)
+- [Lloyd's algorithm](#lloyds-algorithm)
+- [Image color quantization](#image-color-quantization)
+- [Initialization and convergence](#initialization-and-convergence)
+- [Cost and limitations](#cost-and-limitations)
+- [NumPy facts](#numpy-facts)
+
 ## K-means quick review
 
 - **Goal:** partition data into $K$ clusters by minimizing within-cluster squared distance.
@@ -43,3 +53,8 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 - Distance depends on feature scaling; features with larger numeric ranges can dominate.
 - K-means is sensitive to outliers and works best when clusters are compact under the chosen distance.
 - Euclidean distance in RGB is convenient, but does not perfectly model perceptual color differences.
+
+## NumPy facts
+
+- With a single integer-array index, its position in the brackets determines the axis it indexes: `a[idx]` indexes axis 0, while `a[:, idx]` indexes axis 1. The index array's shape replaces that axis in the result, and unindexed axes remain in order.
+- For example, if `a` has shape `(K, C)` and `idx` has shape `(H, W)`, then `a[idx]` has shape `(H, W, C)`.
