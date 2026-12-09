@@ -46,6 +46,18 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 - K-means is sensitive to outliers and works best when clusters are compact under the chosen distance.
 - Euclidean distance in RGB is convenient, but does not perfectly model perceptual color differences.
 
+## EM and GMM
+
+<a name="em-gmm-quick-review"></a>
+
+### Key points
+
+- **ELBO via Jensen:** EM sidesteps the intractable $\log \sum_z$ by maximizing a lower bound, $\log p(x;\theta) \ge \sum_z Q(z)\log\frac{p(x,z;\theta)}{Q(z)}$, valid for any distribution $Q$.
+- **E-step:** the gap equals $D_{KL}\left[Q \,\|\, p(z\mid x;\theta)\right]$, so the bound is tight iff $Q(z) = p(z\mid x;\theta_t)$ — the posterior.
+- **M-step:** $\log Q$ terms are independent of $\theta$ and drop out, leaving $\arg\max_\theta \sum_i \sum_z Q(z)\log p(x,z;\theta)$.
+- **Convergence:** tight at $\theta_t$, lower bound everywhere $\Rightarrow \ell(\theta_{t+1}) \ge F(\theta_{t+1}) \ge F(\theta_t) = \ell(\theta_t)$.
+- **Semi-supervised:** labeled examples enter the objective directly (observed $\tilde z$ needs no $Q$), acting as $\alpha$-weighted point-mass posteriors in the updates.
+
 ## NumPy
 
 <a name="numpy-facts"></a>

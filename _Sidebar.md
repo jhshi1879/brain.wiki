@@ -16,6 +16,13 @@
 </details>
 
 <details>
+<summary>EM / GMM</summary>
+
+- [Quick review](Brain#em-gmm-quick-review)
+
+</details>
+
+<details>
 <summary>NumPy</summary>
 
 <details>
