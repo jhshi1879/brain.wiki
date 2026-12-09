@@ -46,20 +46,6 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 - K-means is sensitive to outliers and works best when clusters are compact under the chosen distance.
 - Euclidean distance in RGB is convenient, but does not perfectly model perceptual color differences.
 
-## EM and GMM
-
-<a name="em-gmm-quick-review"></a>
-
-### Key points
-
-- **Purpose:** EM replaces the hard problem of maximizing the intractable $\log \sum_z p(x,z;\theta)$ with repeatedly solving the easy complete-data MLE, by alternating posterior guesses of the latent $z$ (E-step) with a maximization of the resulting weighted log-likelihood (M-step).
-- **ELBO via Jensen:** EM sidesteps the intractable $\log \sum_z$ in $\log p(x;\theta)$ by maximizing the evidence lower bound (ELBO), $\log p(x;\theta) \ge \sum_z Q(z)\log\frac{p(x,z;\theta)}{Q(z)}$, valid for any distribution $Q$ over the latent $z$.
-- **E-step:** the gap between $\log p(x;\theta)$ and the ELBO equals $D_{KL}\left[Q(z) \Vert p(z\mid x;\theta)\right]$, so the bound is tight iff $Q(z) = p(z\mid x;\theta_t)$ — the posterior at the current parameters.
-- **M-step:** maximizing the ELBO over $\theta$ with $Q$ fixed, the log of the ratio splits as $\sum_z Q(z)\log\frac{p(x,z;\theta)}{Q(z)} = \sum_z Q(z)\log p(x,z;\theta) - \sum_z Q(z)\log Q(z)$; the second piece (the entropy of $Q$) contains no $\theta$ and drops out of the $\arg\max$, leaving $\theta_{t+1} = \arg\max_\theta \sum_i \sum_z Q(z)\log p(x,z;\theta)$ — the expected complete-data log-likelihood.
-- **Convergence:** the ELBO $F$ is tight at $\theta_t$ and a lower bound on $\ell$ everywhere, so $\ell(\theta_{t+1}) \ge F(\theta_{t+1}) \ge F(\theta_t) = \ell(\theta_t)$ — the log-likelihood never decreases.
-- **Hill climbing (minorize–maximize):** EM is coordinate ascent on the ELBO — the E-step constructs a minorizing surrogate tight at $\theta_t$ (zero KL gap), the M-step jumps to the surrogate's maximizer — giving monotone ascent on the non-convex log-likelihood to a local, initialization-dependent optimum.
-- **Semi-supervised EM:** with $n$ unlabeled and $\tilde n$ labeled examples, the objective is $\ell_{\mathrm{unsup}}(\theta) + \alpha\,\ell_{\mathrm{sup}}(\theta)$; the labeled term $\alpha \sum_{i=1}^{\tilde n} \log p(\tilde x^{(i)}, \tilde z^{(i)};\theta)$ needs no Jensen bound or $Q$ because $\tilde z$ is observed — the complete-data likelihood is already tractable. In the GMM M-step each labeled point enters the weighted-average updates as an $\alpha$-weighted hard assignment $\tilde w_j = \alpha\,\mathbf{1}\{\tilde z = j\}$, alongside the unlabeled points' soft responsibilities $w_j = Q(z = j)$.
-
 ## NumPy
 
 <a name="numpy-facts"></a>
