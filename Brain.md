@@ -57,7 +57,7 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 - **M-step:** maximizing the ELBO over $\theta$ with $Q$ fixed, the entropy term $-\sum_z Q(z)\log Q(z)$ is independent of $\theta$ and drops out, leaving $\theta_{t+1} = \arg\max_\theta \sum_i \sum_z Q(z)\log p(x,z;\theta)$ — the expected complete-data log-likelihood.
 - **Convergence:** the ELBO $F$ is tight at $\theta_t$ and a lower bound on $\ell$ everywhere, so $\ell(\theta_{t+1}) \ge F(\theta_{t+1}) \ge F(\theta_t) = \ell(\theta_t)$ — the log-likelihood never decreases.
 - **Hill climbing (minorize–maximize):** EM is coordinate ascent on the ELBO — the E-step constructs a minorizing surrogate tight at $\theta_t$ (zero KL gap), the M-step jumps to the surrogate's maximizer — giving monotone ascent on the non-convex log-likelihood to a local, initialization-dependent optimum.
-- **Semi-supervised EM:** labeled examples $(\tilde x, \tilde z)$ enter the objective directly as $\alpha \sum \log p(\tilde x, \tilde z;\theta)$ (observed $\tilde z$ needs no $Q$), acting as $\alpha$-weighted point-mass posteriors in the M-step updates.
+- **Semi-supervised EM:** with $n$ unlabeled and $\tilde n$ labeled examples, the objective is $\ell_{\mathrm{unsup}}(\theta) + \alpha\,\ell_{\mathrm{sup}}(\theta)$; the labeled term $\alpha \sum_{i=1}^{\tilde n} \log p(\tilde x^{(i)}, \tilde z^{(i)};\theta)$ needs no Jensen bound or $Q$ because $\tilde z$ is observed — the complete-data likelihood is already tractable. In the GMM M-step each labeled point enters the weighted-average updates as an $\alpha$-weighted hard assignment $\tilde w_j = \alpha\,\mathbf{1}\{\tilde z = j\}$, alongside the unlabeled points' soft responsibilities $w_j = Q(z = j)$.
 
 ## NumPy
 
