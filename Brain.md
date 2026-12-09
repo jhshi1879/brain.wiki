@@ -52,11 +52,11 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 
 ### Key points
 
-- **ELBO via Jensen:** EM sidesteps the intractable $\log \sum_z$ by maximizing a lower bound, $\log p(x;\theta) \ge \sum_z Q(z)\log\frac{p(x,z;\theta)}{Q(z)}$, valid for any distribution $Q$.
-- **E-step:** the gap equals $D_{KL}\left[Q \,\|\, p(z\mid x;\theta)\right]$, so the bound is tight iff $Q(z) = p(z\mid x;\theta_t)$ — the posterior.
-- **M-step:** $\log Q$ terms are independent of $\theta$ and drop out, leaving $\arg\max_\theta \sum_i \sum_z Q(z)\log p(x,z;\theta)$.
-- **Convergence:** tight at $\theta_t$, lower bound everywhere $\Rightarrow \ell(\theta_{t+1}) \ge F(\theta_{t+1}) \ge F(\theta_t) = \ell(\theta_t)$.
-- **Semi-supervised:** labeled examples enter the objective directly (observed $\tilde z$ needs no $Q$), acting as $\alpha$-weighted point-mass posteriors in the updates.
+- **ELBO via Jensen:** EM sidesteps the intractable $\log \sum_z$ in $\log p(x;\theta)$ by maximizing the evidence lower bound (ELBO), $\log p(x;\theta) \ge \sum_z Q(z)\log\frac{p(x,z;\theta)}{Q(z)}$, valid for any distribution $Q$ over the latent $z$.
+- **E-step:** the gap between $\log p(x;\theta)$ and the ELBO equals $D_{KL}\left[Q(z) \Vert p(z\mid x;\theta)\right]$, so the bound is tight iff $Q(z) = p(z\mid x;\theta_t)$ — the posterior at the current parameters.
+- **M-step:** maximizing the ELBO over $\theta$ with $Q$ fixed, the entropy term $-\sum_z Q(z)\log Q(z)$ is independent of $\theta$ and drops out, leaving $\theta_{t+1} = \arg\max_\theta \sum_i \sum_z Q(z)\log p(x,z;\theta)$ — the expected complete-data log-likelihood.
+- **Convergence:** the ELBO $F$ is tight at $\theta_t$ and a lower bound on $\ell$ everywhere, so $\ell(\theta_{t+1}) \ge F(\theta_{t+1}) \ge F(\theta_t) = \ell(\theta_t)$ — the log-likelihood never decreases.
+- **Semi-supervised EM:** labeled examples $(\tilde x, \tilde z)$ enter the objective directly as $\alpha \sum \log p(\tilde x, \tilde z;\theta)$ (observed $\tilde z$ needs no $Q$), acting as $\alpha$-weighted point-mass posteriors in the M-step updates.
 
 ## NumPy
 
