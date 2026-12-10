@@ -254,7 +254,7 @@
 * <details>
   <summary>What is the marginal likelihood?</summary>
 
-  The probability of the observed data after summing over the unknown component labels; EM aims to increase its logarithm.
+  The probability of the observed data after summing over the unknown component labels; EM aims to increase its logarithm. (i.e. $p(X;\theta)=\sum_Z p(X,Z;\theta)=\prod_{i=1}^{n}\sum_{j=1}^{K}\phi_j\mathcal N(x^{(i)};\mu_j,\Sigma_j)$ for independent GMM observations.)
 
   </details>
 * <details>
