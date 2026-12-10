@@ -231,15 +231,89 @@
 
 ## ML
 
-### EM and Gaussian mixture models
+### Expectation-maximization (EM)
 
+* <details>
+  <summary>What is expectation-maximization (EM)?</summary>
+
+  An iterative algorithm for estimating parameters in models with latent variables by alternating E-steps and M-steps.
+
+  </details>
+* <details>
+  <summary>What happens in the E-step?</summary>
+
+  Compute each point's responsibilities using the current mixture weights, means, and covariances.
+
+  </details>
+* <details>
+  <summary>What happens in the M-step?</summary>
+
+  Update mixture weights, means, and covariances using the responsibilities as weights.
+
+  </details>
+* <details>
+  <summary>What is the marginal likelihood?</summary>
+
+  The probability of the observed data after summing over the unknown component labels; EM aims to increase its logarithm.
+
+  </details>
+* <details>
+  <summary>What is the EM lower bound?</summary>
+
+  A quantity bounded above by the log-likelihood; the E-step makes it tight at the current parameters, and the M-step maximizes it.
+
+  </details>
+* <details>
+  <summary>What does EM guarantee about convergence?</summary>
+
+  Each exact EM iteration **does not decrease** the observed-data log-likelihood, but it need not find a global optimum.
+
+  </details>
+* <details>
+  <summary>What is the EM lower bound, when is it tight, and what does the M-step guarantee?</summary>
+
+  **EM lower bound and convergence:** For unlabeled examples $x^{(1)},\ldots,x^{(n)}$, latent labels $z$, parameters $\theta$, and distributions $Q_i$ over $z$, the marginal log-likelihood satisfies $\ell(\theta)=\sum_i\log p(x^{(i)};\theta)\geq F(Q,\theta)=\sum_i\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$; choosing $Q_i(z)=p(z\mid x^{(i)};\theta^{(t)})$ makes the bound tight at $\theta^{(t)}$, and maximizing it in the M-step never decreases the log-likelihood (but need not find a global maximum).
+
+  </details>
+
+### Gaussian mixture models (GMM)
+
+* <details>
+  <summary>What is a Gaussian mixture model (GMM)?</summary>
+
+  A probability model representing data as a weighted mixture of Gaussian components: $p(x)=\sum_{j=1}^{K}\phi_j\mathcal N(x;\mu_j,\Sigma_j)$.
+
+  </details>
+* <details>
+  <summary>What is a latent variable?</summary>
+
+  An unobserved variable; in a GMM, $z^{(i)}$ identifies the component that generated point $x^{(i)}$.
+
+  </details>
+* <details>
+  <summary>What are mixture weights?</summary>
+
+  $\phi_j=P(z=j)$ is the prior probability of component $j$; $\phi_j\geq 0$ and $\sum_j\phi_j=1$.
+
+  </details>
+* <details>
+  <summary>What are the Gaussian parameters?</summary>
+
+  $\mu_j$ is component $j$'s mean, and $\Sigma_j$ is its covariance matrix, describing its spread and orientation.
+
+  </details>
+* <details>
+  <summary>What is a responsibility?</summary>
+
+  $w_j^{(i)}=P(z^{(i)}=j\mid x^{(i)};\theta)$ is the posterior probability that component $j$ generated point $i$: its **soft assignment**.
+
+  </details>
 * <details>
   <summary>How does the hill-climbing analogy apply to EM for a GMM?</summary>
 
   **EM-GMM hill-climbing:** The E-step assigns soft cluster memberships, and the M-step updates mixture weights, means, and covariances to climb (never decrease) data likelihood, potentially reaching only a local optimum.
 
   </details>
-
 * <details>
   <summary>Which quantities are latent labels and which are model parameters in a GMM?</summary>
 
@@ -262,12 +336,6 @@
   <summary>What determines a Gaussian component&#x27;s density?</summary>
 
   **Gaussian likelihood:** A component's density depends on its covariance determinant and the Mahalanobis distance of $x$ from its mean.
-
-  </details>
-* <details>
-  <summary>What is the EM lower bound, when is it tight, and what does the M-step guarantee?</summary>
-
-  **EM lower bound and convergence:** For unlabeled examples $x^{(1)},\ldots,x^{(n)}$, latent labels $z$, parameters $\theta$, and distributions $Q_i$ over $z$, the marginal log-likelihood satisfies $\ell(\theta)=\sum_i\log p(x^{(i)};\theta)\geq F(Q,\theta)=\sum_i\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$; choosing $Q_i(z)=p(z\mid x^{(i)};\theta^{(t)})$ makes the bound tight at $\theta^{(t)}$, and maximizing it in the M-step never decreases the log-likelihood (but need not find a global maximum).
 
   </details>
 * <details>
