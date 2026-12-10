@@ -256,6 +256,10 @@
 
   The probability of the observed data after summing over the unknown component labels; EM aims to increase its logarithm. (i.e. $p(X;\theta)=\sum_Z p(X,Z;\theta)=\prod_{i=1}^{n}\sum_{j=1}^{K}\phi_j\mathcal N(x^{(i)};\mu_j,\Sigma_j)$ for independent GMM observations.)
 
+  For independent examples, with $z^{(i)}$ the hidden component label, $\displaystyle p(X;\theta)=\prod_{i=1}^{n}\sum_{z^{(i)}=1}^{K}p(x^{(i)},z^{(i)};\theta)=\prod_{i=1}^{n}\sum_{j=1}^{K}\phi_j\mathcal N(x^{(i)};\mu_j,\Sigma_j)$.
+
+  The **log-likelihood** is $\displaystyle \ell(\theta)=\sum_{i=1}^{n}\log\sum_{z^{(i)}=1}^{K}p(x^{(i)},z^{(i)};\theta)$.
+
   </details>
 * <details>
   <summary>What is the EM lower bound?</summary>
