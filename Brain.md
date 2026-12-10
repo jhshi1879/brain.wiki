@@ -266,6 +266,8 @@
 
   A quantity bounded above by the log-likelihood; the E-step makes it tight at the current parameters, and the M-step maximizes it.
 
+  $\displaystyle \ell(\theta)=\sum_{i=1}^{n}\log p(x^{(i)};\theta)\geq F(Q,\theta)=\sum_{i=1}^{n}\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$.
+
   </details>
 * <details>
   <summary>What does EM guarantee about convergence?</summary>
