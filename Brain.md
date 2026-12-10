@@ -74,9 +74,9 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 - **Semi-supervised labels:** Observed labels $\tilde z^{(i)}$ remain fixed, so the E-step infers responsibilities only for unlabeled examples.
 - **Shared components:** Semi-supervised GMMs assume labeled and unlabeled examples in the same class share $\mu_j$ and $\Sigma_j$; biased labeling can violate this assumption.
 - **Gaussian likelihood:** A component's density depends on its covariance determinant and the Mahalanobis distance of $x$ from its mean.
-- **EM lower bound and convergence:** $\ell(\theta)\geq F(Q,\theta)=\sum_i\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$, with equality when $Q_i(z)=p(z\mid x^{(i)};\theta)$, so alternating the posterior E-step and lower-bound-maximizing M-step never decreases the likelihood.
-- **GMM E-step:** the responsibility for component $j$ is $w_j^{(i)}=p(z^{(i)}=j\mid x^{(i)};\theta)=\frac{\phi_j\mathcal N(x^{(i)};\mu_j,\Sigma_j)}{\sum_{\ell=1}^{k}\phi_\ell\mathcal N(x^{(i)};\mu_\ell,\Sigma_\ell)}$.
-- **GMM M-step:** with $N_j=\sum_i w_j^{(i)}$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, using the updated mean in the covariance.
+- **EM lower bound and convergence:** For unlabeled examples $x^{(1)},\ldots,x^{(n)}$, latent labels $z$, parameters $\theta$, and distributions $Q_i$ over $z$, the marginal log-likelihood satisfies $\ell(\theta)=\sum_i\log p(x^{(i)};\theta)\geq F(Q,\theta)=\sum_i\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$; choosing $Q_i(z)=p(z\mid x^{(i)};\theta^{(t)})$ makes the bound tight at $\theta^{(t)}$, and maximizing it in the M-step never decreases the log-likelihood (but need not find a global maximum).
+- **GMM E-step:** For $k$ components, mixture weights $\phi_j=p(z^{(i)}=j)$, and Gaussian densities $\mathcal N(x;\mu_j,\Sigma_j)$, the responsibility computed using the current parameters $\theta^{(t)}$ is $w_j^{(i)}=p(z^{(i)}=j\mid x^{(i)};\theta^{(t)})=\frac{\phi_j^{(t)}\mathcal N(x^{(i)};\mu_j^{(t)},\Sigma_j^{(t)})}{\sum_{\ell=1}^{k}\phi_\ell^{(t)}\mathcal N(x^{(i)};\mu_\ell^{(t)},\Sigma_\ell^{(t)})}$.
+- **Classical GMM M-step:** For $n$ unlabeled examples and $N_j=\sum_{i=1}^{n}w_j^{(i)}>0$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, using the updated mean in the covariance; semi-supervised updates also include labeled examples.
 
 ### General principles
 
