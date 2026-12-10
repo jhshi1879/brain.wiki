@@ -70,6 +70,8 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 
 ### EM and Gaussian mixture models
 
+- **EM-GMM hill-climbing:** The E-step assigns soft cluster memberships, and the M-step updates mixture weights, means, and covariances to climb (never decrease) data likelihood, potentially reaching only a local optimum.
+
 - **Latent labels vs. parameters:** In a GMM, the unknown component label $z^{(i)} \in \{1,\ldots,k\}$ is latent, whereas $\phi$, $\mu$, and $\Sigma$ are model parameters.
 - **Semi-supervised labels:** Observed labels $\tilde z^{(i)}$ remain fixed, so the E-step infers responsibilities only for unlabeled examples.
 - **Shared components:** Semi-supervised GMMs assume labeled and unlabeled examples in the same class share $\mu_j$ and $\Sigma_j$; biased labeling can violate this assumption.
