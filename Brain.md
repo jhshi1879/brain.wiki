@@ -240,6 +240,12 @@
 
   </details>
 * <details>
+  <summary>What is EM's transferable lesson?</summary>
+
+  **EM's transferable lesson:** iteratively infer hidden structure and improve a measurable objective, while remembering that guaranteed progress on that objective does not guarantee a global optimum or real-world success.
+
+  </details>
+* <details>
   <summary>What happens in the E-step?</summary>
 
   Compute each point's responsibilities using the current mixture weights, means, and covariances.
