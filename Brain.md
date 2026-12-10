@@ -68,6 +68,12 @@ Here, $x_i$ is a data point, $z_i$ is its cluster assignment, and $\mu_{z_i}$ is
 
 ## ML
 
+### EM and Gaussian mixture models
+
+- **EM lower bound and convergence:** $\ell(\theta)\geq F(Q,\theta)=\sum_i\sum_z Q_i(z)\log\frac{p(x^{(i)},z;\theta)}{Q_i(z)}$, with equality when $Q_i(z)=p(z\mid x^{(i)};\theta)$, so alternating the posterior E-step and lower-bound-maximizing M-step never decreases the likelihood.
+- **GMM E-step:** the responsibility for component $j$ is $w_j^{(i)}=p(z^{(i)}=j\mid x^{(i)};\theta)=\frac{\phi_j\mathcal N(x^{(i)};\mu_j,\Sigma_j)}{\sum_{\ell=1}^{k}\phi_\ell\mathcal N(x^{(i)};\mu_\ell,\Sigma_\ell)}$.
+- **GMM M-step:** with $N_j=\sum_i w_j^{(i)}$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, using the updated mean in the covariance.
+
 ### General principles
 
 - **Define the outcome first:** build the label (e.g., sign of year-over-year change → Up/Down), then build predictors only from data *before* the prediction period — no leakage from the future.
