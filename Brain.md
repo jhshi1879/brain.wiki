@@ -172,6 +172,12 @@
 
   </details>
 * <details>
+  <summary>What shape results from batched outer products?</summary>
+
+  For `delta` shaped `(n, k, d)`, broadcasting produces batched outer products shaped `(n, k, d, d)` without flattening.
+
+  </details>
+* <details>
   <summary>What shape does the determinant of stacked matrices have?</summary>
 
   `np.linalg.det` maps `(k, d, d)` matrices to `(k,)` determinants.
@@ -261,6 +267,12 @@
   <summary>What is EM's transferable lesson?</summary>
 
   **EM's transferable lesson:** iteratively infer hidden structure and improve a measurable objective, while remembering that guaranteed progress on that objective does not guarantee a global optimum or real-world success.
+
+  </details>
+* <details>
+  <summary>What must hold for parameters at a joint optimum?</summary>
+
+  **Joint optimization:** At a joint optimum, each parameter maximizes the objective with the others held at their jointly optimal values; i.e., $\Sigma^*$ is optimized around $\mu^*$, not the previous mean, because the best covariance depends on the chosen center.
 
   </details>
 * <details>
@@ -393,9 +405,21 @@
 
   </details>
 * <details>
+  <summary>How does a weighted sum become a weighted mean?</summary>
+
+  A weighted sum becomes a mean after division by the total weight.
+
+  </details>
+* <details>
+  <summary>What happens if a cluster has zero total weight?</summary>
+
+  A cluster with zero total weight has no determined weighted mean or covariance.
+
+  </details>
+* <details>
   <summary>How are the weights, means, and covariances updated in the classical GMM M-step?</summary>
 
-  **Classical GMM M-step:** For $n$ unlabeled examples and $N_j=\sum_{i=1}^{n}w_j^{(i)}>0$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, using the updated mean in the covariance; semi-supervised updates also include labeled examples.
+  **Classical GMM M-step:** For $n$ unlabeled examples and $N_j=\sum_{i=1}^{n}w_j^{(i)}>0$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, measuring covariance around the updated mean of the same Gaussian; semi-supervised updates also include labeled examples.
 
   </details>
 
