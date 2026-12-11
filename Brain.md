@@ -299,7 +299,19 @@
 * <details>
   <summary>What are mixture weights?</summary>
 
-  $\phi_j=P(z=j)$ is the prior probability of component $j$; $\phi_j\geq 0$ and $\sum_j\phi_j=1$.
+  $\phi_j=P(z=j)$ is the prior probability of component $j$, so initialize mixture weights with $\phi_j\geq 0$ and $\sum_j\phi_j=1$.
+
+  </details>
+* <details>
+  <summary>How should GMM means be initialized?</summary>
+
+  Initialize $\mu_j$ on the data's scale; different starting centers can lead to different local optima.
+
+  </details>
+* <details>
+  <summary>What is a valid diagonal covariance initialization?</summary>
+
+  Positive diagonal feature variances give valid initial covariances while assuming no initial correlations.
 
   </details>
 * <details>
