@@ -168,7 +168,25 @@
 * <details>
   <summary>How does NumPy broadcasting determine whether dimensions are compatible?</summary>
 
-  Broadcasting compares dimensions from right to left: dimensions are compatible if they are equal or one is `1`. A size-1 dimension expands to match the other.
+  Broadcasting compares dimensions from right to left: dimensions are compatible if they are equal or one is `1`. A size-1 dimension expands to match the other; combining `(n, k)` with `(k,)` applies one value per column.
+
+  </details>
+* <details>
+  <summary>What shape does the determinant of stacked matrices have?</summary>
+
+  `np.linalg.det` maps `(k, d, d)` matrices to `(k,)` determinants.
+
+  </details>
+* <details>
+  <summary>How can you compute a log-determinant without first forming the determinant?</summary>
+
+  `np.linalg.slogdet` computes the sign and log absolute determinant without first forming the potentially underflowing determinant.
+
+  </details>
+* <details>
+  <summary>Are the inverse and pseudoinverse always interchangeable?</summary>
+
+  `pinv` can truncate small eigenvalues, so it is not always interchangeable with `inv`, even for invertible matrices.
 
   </details>
 * <details>
@@ -290,6 +308,24 @@
 
 ### Gaussian mixture models (GMM)
 
+* <details>
+  <summary>How can log-weighted scores be normalized stably?</summary>
+
+  Subtract each row's maximum log-weighted score before exponentiating; the common shift preserves relative probabilities.
+
+  </details>
+* <details>
+  <summary>How is a zero mixture weight represented in log space?</summary>
+
+  $\log 0=-\infty$ represents a component with zero contribution.
+
+  </details>
+* <details>
+  <summary>What covariance does the ordinary multivariate Gaussian density require?</summary>
+
+  The ordinary multivariate Gaussian density requires a positive-definite covariance; Cholesky can detect failures for symmetric matrices.
+
+  </details>
 * <details>
   <summary>What is a Gaussian mixture model (GMM)?</summary>
 
