@@ -168,31 +168,7 @@
 * <details>
   <summary>How does NumPy broadcasting determine whether dimensions are compatible?</summary>
 
-  Broadcasting compares dimensions from right to left: dimensions are compatible if they are equal or one is `1`. A size-1 dimension expands to match the other; combining `(n, k)` with `(k,)` applies one value per column.
-
-  </details>
-* <details>
-  <summary>What shape results from batched outer products?</summary>
-
-  For `delta` shaped `(n, k, d)`, broadcasting produces batched outer products shaped `(n, k, d, d)` without flattening.
-
-  </details>
-* <details>
-  <summary>What shape does the determinant of stacked matrices have?</summary>
-
-  `np.linalg.det` maps `(k, d, d)` matrices to `(k,)` determinants.
-
-  </details>
-* <details>
-  <summary>How can you compute a log-determinant without first forming the determinant?</summary>
-
-  `np.linalg.slogdet` computes the sign and log absolute determinant without first forming the potentially underflowing determinant.
-
-  </details>
-* <details>
-  <summary>Are the inverse and pseudoinverse always interchangeable?</summary>
-
-  `pinv` can truncate small eigenvalues, so it is not always interchangeable with `inv`, even for invertible matrices.
+  Broadcasting compares dimensions from right to left: dimensions are compatible if they are equal or one is `1`. A size-1 dimension expands to match the other.
 
   </details>
 * <details>
@@ -264,18 +240,6 @@
 
   </details>
 * <details>
-  <summary>What is EM's transferable lesson?</summary>
-
-  **EM's transferable lesson:** iteratively infer hidden structure and improve a measurable objective, while remembering that guaranteed progress on that objective does not guarantee a global optimum or real-world success.
-
-  </details>
-* <details>
-  <summary>What must hold for parameters at a joint optimum?</summary>
-
-  **Joint optimization:** At a joint optimum, each parameter maximizes the objective with the others held at their jointly optimal values; i.e., $\Sigma^*$ is optimized around $\mu^*$, not the previous mean, because the best covariance depends on the chosen center.
-
-  </details>
-* <details>
   <summary>What happens in the E-step?</summary>
 
   Compute each point's responsibilities using the current mixture weights, means, and covariances.
@@ -320,24 +284,6 @@
 
 ### Gaussian mixture models (GMM)
 
-* <details>
-  <summary>How can log-weighted scores be normalized stably?</summary>
-
-  Subtract each row's maximum log-weighted score before exponentiating; the common shift preserves relative probabilities.
-
-  </details>
-* <details>
-  <summary>How is a zero mixture weight represented in log space?</summary>
-
-  $\log 0=-\infty$ represents a component with zero contribution.
-
-  </details>
-* <details>
-  <summary>What covariance does the ordinary multivariate Gaussian density require?</summary>
-
-  The ordinary multivariate Gaussian density requires a positive-definite covariance; Cholesky can detect failures for symmetric matrices.
-
-  </details>
 * <details>
   <summary>What is a Gaussian mixture model (GMM)?</summary>
 
@@ -405,21 +351,9 @@
 
   </details>
 * <details>
-  <summary>How does a weighted sum become a weighted mean?</summary>
-
-  A weighted sum becomes a mean after division by the total weight.
-
-  </details>
-* <details>
-  <summary>What happens if a cluster has zero total weight?</summary>
-
-  A cluster with zero total weight has no determined weighted mean or covariance.
-
-  </details>
-* <details>
   <summary>How are the weights, means, and covariances updated in the classical GMM M-step?</summary>
 
-  **Classical GMM M-step:** For $n$ unlabeled examples and $N_j=\sum_{i=1}^{n}w_j^{(i)}>0$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, measuring covariance around the updated mean of the same Gaussian; semi-supervised updates also include labeled examples.
+  **Classical GMM M-step:** For $n$ unlabeled examples and $N_j=\sum_{i=1}^{n}w_j^{(i)}>0$, update $\phi_j=N_j/n$, $\mu_j=\frac{1}{N_j}\sum_i w_j^{(i)}x^{(i)}$, and $\Sigma_j=\frac{1}{N_j}\sum_i w_j^{(i)}(x^{(i)}-\mu_j)(x^{(i)}-\mu_j)^T$, using the updated mean in the covariance; semi-supervised updates also include labeled examples.
 
   </details>
 
