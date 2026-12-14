@@ -541,6 +541,19 @@
 ### BFS and graph traversal
 
 * <details>
+  <summary>How does multi-source BFS find the shortest path from any of several sources?</summary>
+
+  **Multi-source BFS:** Initialize a single queue with all source nodes at distance `0`; BFS then finds the shortest path from any source.
+
+  </details>
+* <details>
+  <summary>How can connected-component labeling distinguish a starting island from a destination island?</summary>
+
+  **Connected-component labeling:** Mark all nodes of the first component before BFS so its cells can be distinguished from the target component.
+
+  </details>
+
+* <details>
   <summary>Why does BFS find shortest paths in an unweighted graph?</summary>
 
   **Shortest paths:** BFS explores vertices in nondecreasing distance from the source; in an unweighted graph, the first discovered target has minimum path length.
