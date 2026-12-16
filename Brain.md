@@ -1,4 +1,4 @@
-# Brain: K-means Cheatsheet
+# Brain Cheatsheet
 
 <a name="k-means-quick-review"></a>
 
