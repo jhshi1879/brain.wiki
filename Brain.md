@@ -390,6 +390,75 @@
 
   </details>
 
+### Neural networks and backpropagation
+
+* <details>
+  <summary>How does nonlinear supervised learning differ from linear supervised learning?</summary>
+
+  **Nonlinear supervised learning:** replace linear predictors with parameterized nonlinear functions and minimize average loss over training examples.
+
+  </details>
+* <details>
+  <summary>Which losses are commonly used for regression and multiclass classification?</summary>
+
+  **Regression:** use squared error for real-valued targets. **Multiclass classification:** map inputs to logits, then apply softmax and cross-entropy or negative log-likelihood loss.
+
+  </details>
+* <details>
+  <summary>Why does neural-network training use gradient descent or SGD, and how are gradients computed?</summary>
+
+  **Non-convex optimization:** neural-network loss landscapes are generally non-convex, so training iteratively applies gradient descent or stochastic/mini-batch SGD using gradients computed by backpropagation.
+
+  </details>
+* <details>
+  <summary>How are neural-network layers constructed?</summary>
+
+  **MLP layers:** compose weight-matrix and bias linear transformations with scalar nonlinear activations such as ReLU, sigmoid, tanh, or GELU.
+
+  </details>
+* <details>
+  <summary>What is the purpose of a residual block?</summary>
+
+  **Residual networks:** add skip connections so a block learns the residual difference while preserving dimensions across stacked layers.
+
+  </details>
+* <details>
+  <summary>How do normalization and convolution differ?</summary>
+
+  **Normalization:** LayerNorm and RMSNorm normalize across features and use learnable scale and shift parameters for training stability. **Convolution:** uses structured sparse shared filters, primarily for spatial data.
+
+  </details>
+* <details>
+  <summary>What is the computational complexity of backpropagation?</summary>
+
+  **Backpropagation complexity:** differentiates a scalar loss with respect to parameters in $O(n)$ time for a differentiable computation circuit of size $n$, matching the forward-circuit scale.
+
+  </details>
+* <details>
+  <summary>Why is the backward chain rule local and Markovian?</summary>
+
+  **Local backward pass:** an earlier variable's gradient requires only the downstream gradient and the local function derivative, not the full forward-history state.
+
+  </details>
+* <details>
+  <summary>What gradients are produced by a linear layer u = Wz + b?</summary>
+
+  **Linear-layer backpropagation:** pass $W^\top$ times the downstream gradient back to $z$; for one example, each parameter gradient is the outer product of the downstream gradient and $z$.
+
+  </details>
+* <details>
+  <summary>How does backpropagation handle an element-wise activation u = sigma(z)?</summary>
+
+  **Element-wise activation:** multiply the downstream gradient element-wise by $\sigma'(z)$.
+
+  </details>
+* <details>
+  <summary>How can differentiating through a computation enable higher-order derivatives?</summary>
+
+  **Higher-order differentiation:** differentiating through a differentiable computation enables Hessian-vector products and efficient higher-order gradient calculations.
+
+  </details>
+
 ### Evaluation
 
 * <details>
