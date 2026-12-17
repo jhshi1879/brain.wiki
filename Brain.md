@@ -359,8 +359,36 @@
 
 ### Exponential families and generalized linear models (GLMs)
 
-- **Exponential-family structure:** The log-partition function's derivatives give the sufficient statistic's expectation and covariance (variance in the scalar case), and the log-partition function is convex. ([03:11](https://www.youtube.com/watch?t=191s)–[04:36](https://www.youtube.com/watch?t=276s), [17:09](https://www.youtube.com/watch?t=1029s)–[17:22](https://www.youtube.com/watch?t=1042s), [19:39](https://www.youtube.com/watch?t=1179s)–[20:37](https://www.youtube.com/watch?t=1237s))
-- **GLM and SGD unification:** GLMs link natural parameters to linear feature scores and, with the canonical response, share an SGD update based on prediction error. ([29:23](https://www.youtube.com/watch?t=1763s)–[32:46](https://www.youtube.com/watch?t=1966s), [34:38](https://www.youtube.com/watch?t=2078s)–[35:12](https://www.youtube.com/watch?t=2112s))
+* <details>
+  <summary>What do the first and second derivatives of the log-partition function represent?</summary>
+
+  **Exponential-family structure:** The gradient of the log-partition function is the expectation of the sufficient statistic; its Hessian is the statistic's covariance (variance in the scalar case).
+
+  </details>
+* <details>
+  <summary>Why is the log-partition function convex?</summary>
+
+  Its Hessian is a covariance matrix, which is positive semidefinite.
+
+  </details>
+* <details>
+  <summary>How does a GLM relate the natural parameter to the input features?</summary>
+
+  In a canonical GLM, the natural parameter is a linear feature score: $\eta=\theta^T x$.
+
+  </details>
+* <details>
+  <summary>What is a canonical response function?</summary>
+
+  For a scalar response with sufficient statistic $T(y)=y$, it maps the natural parameter to the predicted mean: $h_\theta(x)=E[y\mid x]=A'(\theta^T x)$, where $A$ is the log-partition function.
+
+  </details>
+* <details>
+  <summary>How does prediction error appear in the SGD update for a canonical GLM?</summary>
+
+  For $T(y)=y$, an SGD step maximizing log-likelihood updates $\theta$ by $\alpha(y-h_\theta(x))x$, where $\alpha$ is the learning rate.
+
+  </details>
 
 ### General principles
 
