@@ -543,6 +543,7 @@
 
 - One-hot encoding represents a $K$-class label as a length-$K$ vector with a single 1; this aligns the target with the predicted class-probability distribution for cross-entropy without imposing an artificial order on class IDs.
 - A one-hot target is a standard basis vector $e_c$, so cross-entropy $-y^\top\log p$ selects the true class's log-probability coordinate; a soft target $y=\sum_j y_j e_j$ instead forms a weighted combination of those coordinates.
+- Label smoothing replaces the one-hot target $y$ with a softened target $q$, reducing overconfidence and overfitting while changing the SGD logit gradient from $p-y$ to $p-q$ so overconfident predictions still receive a corrective signal that limits runaway logit growth.
 
 #### Random forest
 
