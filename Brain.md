@@ -539,6 +539,10 @@
 
 ### Classification
 
+#### Multiclass
+
+- One-hot encoding represents a $K$-class label as a length-$K$ vector with a single 1; this aligns the target with the predicted class-probability distribution for cross-entropy without imposing an artificial order on class IDs.
+
 #### Random forest
 
 * <details>
