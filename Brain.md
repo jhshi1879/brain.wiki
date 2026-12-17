@@ -357,6 +357,11 @@
 
   </details>
 
+### Exponential families and generalized linear models (GLMs)
+
+- **Exponential-family structure:** The log-partition function's derivatives give the sufficient statistic's expectation and covariance (variance in the scalar case), and the log-partition function is convex. ([03:11](https://www.youtube.com/watch?t=191s)–[04:36](https://www.youtube.com/watch?t=276s), [17:09](https://www.youtube.com/watch?t=1029s)–[17:22](https://www.youtube.com/watch?t=1042s), [19:39](https://www.youtube.com/watch?t=1179s)–[20:37](https://www.youtube.com/watch?t=1237s))
+- **GLM and SGD unification:** GLMs link natural parameters to linear feature scores and, with the canonical response, share an SGD update based on prediction error. ([29:23](https://www.youtube.com/watch?t=1763s)–[32:46](https://www.youtube.com/watch?t=1966s), [34:38](https://www.youtube.com/watch?t=2078s)–[35:12](https://www.youtube.com/watch?t=2112s))
+
 ### General principles
 
 * <details>
@@ -543,7 +548,8 @@
 
 - One-hot encoding represents a $K$-class label as a length-$K$ vector with a single 1; this aligns the target with the predicted class-probability distribution for cross-entropy without imposing an artificial order on class IDs.
 - A one-hot target is a standard basis vector $e_c$, so cross-entropy $-y^\top\log p$ selects the true class's log-probability coordinate; a soft target $y=\sum_j y_j e_j$ instead forms a weighted combination of those coordinates.
-- Label smoothing replaces the one-hot target $y$ with a softened target $q$, reducing overconfidence and overfitting while changing the SGD logit gradient from $p-y$ to $p-q$ so overconfident predictions still receive a corrective signal that limits runaway logit growth.
+- **Softmax and two-class collapse:** Softmax normalizes exponentiated class scores into probabilities and reduces to binary logistic regression with two classes. ([37:36](https://www.youtube.com/watch?t=2256s)–[39:11](https://www.youtube.com/watch?t=2351s), [47:00](https://www.youtube.com/watch?t=2820s)–[47:19](https://www.youtube.com/watch?t=2839s), [53:11](https://www.youtube.com/watch?t=3191s)–[53:42](https://www.youtube.com/watch?t=3222s))
+- **Cross-entropy and label smoothing:** Maximum-likelihood training for multiclass labels gives cross-entropy loss; label smoothing replaces one-hot $y$ with a softened target $q$ to regularize against overconfidence, changing the SGD logit gradient from $p-y$ to $p-q$ so confident predictions still receive a corrective signal. ([1:00:20](https://www.youtube.com/watch?t=3620s)–[1:01:54](https://www.youtube.com/watch?t=3714s), [1:05:00](https://www.youtube.com/watch?t=3900s)–[1:05:35](https://www.youtube.com/watch?t=3935s), [1:11:18](https://www.youtube.com/watch?t=4278s)–[1:12:27](https://www.youtube.com/watch?t=4347s))
 
 #### Random forest
 
