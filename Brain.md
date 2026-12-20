@@ -229,6 +229,15 @@
 
   </details>
 
+## Numerical stability
+
+* <details>
+  <summary>How can algebraically equivalent expressions improve numerical stability?</summary>
+
+  Choose expressions that avoid extreme intermediate values, evaluating each only where it is safe.
+
+  </details>
+
 ## ML
 
 ### Expectation-maximization (EM)
