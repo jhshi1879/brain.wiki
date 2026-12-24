@@ -435,6 +435,42 @@
 ### Neural networks and backpropagation
 
 * <details>
+  <summary>What do hidden layers learn?</summary>
+
+  Hidden layers can learn useful representations, such as features of handwritten digits.
+
+  </details>
+* <details>
+  <summary>What do nonlinear activations enable?</summary>
+
+  Nonlinear activations enable nonlinear decision boundaries; step units can combine to enclose a triangular region.
+
+  </details>
+* <details>
+  <summary>What does neural-network training minimize?</summary>
+
+  Training minimizes a chosen loss, such as cross-entropy for MNIST or squared loss for a simple network.
+
+  </details>
+* <details>
+  <summary>Can perfect accuracy coexist with nonzero loss?</summary>
+
+  Yes. Predicting 0.62 for a positive example is correct after thresholding at 0.5 but still incurs squared loss.
+
+  </details>
+* <details>
+  <summary>How can regularization help generalization?</summary>
+
+  Regularization can improve generalization; in the MNIST run, the train–dev accuracy gap narrowed.
+
+  </details>
+* <details>
+  <summary>How should generalization be evaluated?</summary>
+
+  Use held-out data and treat improvements from a single run as tentative.
+
+  </details>
+* <details>
   <summary>How does nonlinear supervised learning differ from linear supervised learning?</summary>
 
   **Nonlinear supervised learning:** replace linear predictors with parameterized nonlinear functions and minimize average loss over training examples.
