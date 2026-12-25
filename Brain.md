@@ -402,6 +402,18 @@
 ### General principles
 
 * <details>
+  <summary>How can regularization affect generalization?</summary>
+
+  **Regularization:** can reduce overfitting and improve generalization, e.g., the MNIST run's train–dev accuracy gap narrowed.
+
+  </details>
+* <details>
+  <summary>How should you assess a model's generalization?</summary>
+
+  **Generalization:** evaluate on held-out data and treat an improvement from a single run as tentative.
+
+  </details>
+* <details>
   <summary>How should you define outcomes and predictors to avoid data leakage?</summary>
 
   **Define the outcome first:** build the label (e.g., sign of year-over-year change → Up/Down), then build predictors only from data *before* the prediction period — no leakage from the future.
@@ -483,6 +495,18 @@
 
   </details>
 * <details>
+  <summary>What does neural-network training optimize?</summary>
+
+  **Training objective:** training minimizes a chosen loss, e.g., cross-entropy for MNIST or squared loss for a simple binary network, rather than directly maximizing accuracy.
+
+  </details>
+* <details>
+  <summary>Can perfect accuracy coexist with nonzero loss?</summary>
+
+  **Accuracy vs. loss:** a prediction of $0.62$ for a positive example is correct after thresholding at $0.5$ but still incurs squared loss.
+
+  </details>
+* <details>
   <summary>Why does neural-network training use gradient descent or SGD, and how are gradients computed?</summary>
 
   **Non-convex optimization:** neural-network loss landscapes are generally non-convex, so training iteratively applies gradient descent or stochastic/mini-batch SGD using gradients computed by backpropagation.
@@ -492,6 +516,18 @@
   <summary>How are neural-network layers constructed?</summary>
 
   **MLP layers:** compose weight-matrix and bias linear transformations with scalar nonlinear activations such as ReLU, sigmoid, tanh, or GELU.
+
+  </details>
+* <details>
+  <summary>What do hidden layers learn?</summary>
+
+  **Hidden representations:** hidden layers learn representations that make classes easier to separate, e.g., features of handwritten digits.
+
+  </details>
+* <details>
+  <summary>Why are nonlinear activations useful?</summary>
+
+  **Nonlinear boundaries:** nonlinear activations enable nonlinear decision boundaries, e.g., step units can combine to enclose a triangular region.
 
   </details>
 * <details>
