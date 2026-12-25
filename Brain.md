@@ -695,6 +695,12 @@
 ### BFS and graph traversal
 
 * <details>
+  <summary>How can BFS traverse a binary tree both upward and downward?</summary>
+
+  **Tree as graph:** Add a parent map to treat a binary tree as an undirected graph, then use BFS with a visited set to traverse by distance.
+
+  </details>
+* <details>
   <summary>How does multi-source BFS find the shortest path from any of several sources?</summary>
 
   **Multi-source BFS:** Initialize a single queue with all source nodes at distance `0`; BFS then finds the shortest path from any source.
