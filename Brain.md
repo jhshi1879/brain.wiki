@@ -762,6 +762,12 @@
 
   </details>
 * <details>
+  <summary>What information should a BFS state include?</summary>
+
+  **State design:** Include everything that affects future moves, not just location, so the same location can be revisited with different capabilities.
+
+  </details>
+* <details>
   <summary>When should BFS mark a vertex visited, and why?</summary>
 
   **Visited timing:** Mark a vertex visited when enqueueing it to avoid duplicate queue entries and redundant exploration.
